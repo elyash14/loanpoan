@@ -1,4 +1,4 @@
-import { getUserAccountIfOwned } from "@database/user-panel/data";
+import { getUserAccountIfOwned } from "@database/user-panel/queries";
 import { getPanelUserId } from "utils/auth/userSession";
 import AccountDetail from "./AccountDetail";
 import { serializeClient } from "utils/serialize";

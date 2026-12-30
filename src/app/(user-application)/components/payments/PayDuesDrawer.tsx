@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useMemo, useState } from "react";
-import { getUserPayableDues, type PayableDueItem } from "@database/user-panel/data";
+import { getUserPayableDues } from "@database/user-panel/data";
+import type { PayableDueItem } from "@database/user-panel/queries";
 import { useUserPreferences } from "../preferences/UserPreferencesProvider";
 import { useLocaleFormat } from "../preferences/useLocaleFormat";
 import BottomDrawer from "../ui/BottomDrawer";

@@ -1,4 +1,4 @@
-"use server";
+import "server-only";
 
 import prisma from "@database/prisma";
 import Decimal from "decimal.js";

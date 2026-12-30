@@ -1,5 +1,6 @@
 "use server";
 
+import { isAdminRequest, UNAUTHORIZED } from "utils/auth/adminGuard";
 import prisma from "@database/prisma";
 import { updateTag } from "next/cache";
 import { SaveCurrencyResponseType, saveCurrencySchema } from "utils/form-validations/config/saveCurrencyConfig";
@@ -10,6 +11,8 @@ import { GlobalConfigType } from "utils/types/configs";
 import { getGlobalConfigs } from "./data";
 
 export async function saveCurrencyConfig(formData: FormData): Promise<SaveCurrencyResponseType> {
+    if (!(await isAdminRequest())) return UNAUTHORIZED;
+
     // validate the form data on the server
     const validatedFields = saveCurrencySchema.safeParse({
         name: formData.get('name'),
@@ -63,6 +66,8 @@ export async function saveCurrencyConfig(formData: FormData): Promise<SaveCurren
 }
 
 export async function saveGeneralConfig(formData: FormData): Promise<SaveGeneralConfigResponseType> {
+    if (!(await isAdminRequest())) return UNAUTHORIZED;
+
     // validate the form data on the server
     const validatedFields = saveGeneralConfigSchema.safeParse({
         applicationName: formData.get('applicationName'),
@@ -116,6 +121,8 @@ export async function saveGeneralConfig(formData: FormData): Promise<SaveGeneral
 }
 
 export async function saveLoanConfig(formData: FormData): Promise<SaveLoanConfigResponseType> {
+    if (!(await isAdminRequest())) return UNAUTHORIZED;
+
     // validate the form data on the server
     const validatedFields = saveLoanConfigSchema.safeParse({
         minimumFactor: formData.get('minimumFactor'),
@@ -171,6 +178,8 @@ export async function saveLoanConfig(formData: FormData): Promise<SaveLoanConfig
 }
 
 export async function saveInstallmentConfig(formData: FormData): Promise<SaveInstallmentConfigResponseType> {
+    if (!(await isAdminRequest())) return UNAUTHORIZED;
+
     // validate the form data on the server
     const validatedFields = saveInstallmentConfigSchema.safeParse({
         dueDay: formData.get('dueDay'),

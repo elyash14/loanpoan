@@ -1,8 +1,10 @@
 "use server"
 
+import { assertAdminRequest } from "utils/auth/adminGuard";
 import prisma from "@database/prisma";
 
 export async function checkUserIfNotExist(id: number) {
+    await assertAdminRequest();
     const count = await prisma.user.count({
         where: {
             id,
@@ -12,6 +14,7 @@ export async function checkUserIfNotExist(id: number) {
 }
 
 export async function checkEmailUniqueness(email: string, id?: number){
+    await assertAdminRequest();
     const count = await prisma.user.count({
         where: {
             email,
@@ -22,6 +25,7 @@ export async function checkEmailUniqueness(email: string, id?: number){
 }
 
 export async function checkTelegramIdUniqueness(telegramId: bigint, id?: number) {
+    await assertAdminRequest();
     const count = await prisma.user.count({
         where: {
             telegramId,

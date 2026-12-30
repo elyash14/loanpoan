@@ -62,5 +62,7 @@ export const config = {
     // Skip Next internals, API, and common static image files.
     matcher: [
         '/((?!api|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)',
+        // The panel is always checked.
+        '/dashboard/:path*',
     ],
 };

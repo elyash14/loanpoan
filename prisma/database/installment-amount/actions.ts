@@ -1,11 +1,14 @@
 "use server";
 
+import { isAdminRequest, UNAUTHORIZED } from "utils/auth/adminGuard";
 import prisma from "@database/prisma";
 import { revalidatePath } from "next/cache";
 import { DASHBOARD_URL } from "utils/configs";
 import { CreateInstallmentAmountResponseType, createInstallmentAmountSchema } from "utils/form-validations/installment-amount/createInstallmentAmount";
 
 export async function createInstallmentAmount(formData: FormData): Promise<CreateInstallmentAmountResponseType> {
+  if (!(await isAdminRequest())) return UNAUTHORIZED;
+
   // validate the form data on the server
   const validatedFields = createInstallmentAmountSchema.safeParse({
     amount: formData.get('amount'),

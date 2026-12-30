@@ -1,5 +1,6 @@
 "use server";
 
+import { isAdminRequest, UNAUTHORIZED } from "utils/auth/adminGuard";
 import prisma from "@database/prisma";
 import { revalidatePath } from "next/cache";
 import { DASHBOARD_URL } from "utils/configs";
@@ -8,6 +9,8 @@ import { editAccountValidationSchema } from "utils/form-validations/account/edit
 import { enqueueAccount } from "@database/loan/queue";
 
 export async function createAccount(formData: FormData): Promise<CreateAccountResponseType> {
+    if (!(await isAdminRequest())) return UNAUTHORIZED;
+
     // validate the form data on the server
     const validatedFields = await createAccountValidationSchemaOnTheServer.safeParseAsync({
         code: formData.get('code'),
@@ -59,6 +62,8 @@ export async function createAccount(formData: FormData): Promise<CreateAccountRe
 }
 
 export async function updateAccount(formData: FormData): Promise<CreateAccountResponseType> {
+    if (!(await isAdminRequest())) return UNAUTHORIZED;
+
     // validate the form data on the server
     const validatedFields = await editAccountValidationSchema.safeParseAsync({
         id: formData.get('id'),
@@ -103,6 +108,8 @@ export async function updateAccount(formData: FormData): Promise<CreateAccountRe
 }
 
 export async function deleteAccount(id: number) {
+    if (!(await isAdminRequest())) return UNAUTHORIZED;
+
     //TODO check if the account has installments or loan before deleting it.
     try {
         await prisma.account.delete({

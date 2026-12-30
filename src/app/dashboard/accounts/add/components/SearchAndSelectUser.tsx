@@ -1,6 +1,6 @@
 import RichSelectBox, { richSelectBoxDataResolver } from "@dashboard/components/select/RichSelectBox";
 import { IRichSelectData } from "@dashboard/components/select/interface";
-import { searchUserForSelectBox } from "@database/user/data";
+import { searchUserForSelectBox } from "@database/user/actions";
 import { ComboboxItem, TextInputProps } from "@mantine/core";
 import { forwardRef, useEffect, useState } from "react";
 

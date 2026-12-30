@@ -1,5 +1,6 @@
 "use server";
 
+import { isAdminRequest, UNAUTHORIZED } from "utils/auth/adminGuard";
 import prisma from "@database/prisma";
 import { revalidatePath } from "next/cache";
 import { DASHBOARD_URL } from "utils/configs";
@@ -17,6 +18,8 @@ import { recalculateUserPunctuality } from "@database/gamification/punctuality";
 import { getCalendarPeriod, DateType } from "utils/calendarPeriod";
 
 export async function payAPayment(id: number) {
+  if (!(await isAdminRequest())) return UNAUTHORIZED;
+
   try {
     const payment = await prisma.payment.findFirst({
       where: { id },
@@ -86,7 +89,7 @@ export async function payAPayment(id: number) {
 
 export async function reviewPaymentRequest(requestId: number, status: "APPROVED" | "REJECTED") {
   const session = await getSession();
-  if (!session?.userId) {
+  if (!session?.userId || session.role !== "ADMIN") {
     return { status: "ERROR", message: "Unauthorized" };
   }
 

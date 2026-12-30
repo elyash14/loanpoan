@@ -1,6 +1,8 @@
 "use server";
 
+import { isAdminRequest, UNAUTHORIZED } from "utils/auth/adminGuard";
 import prisma from "@database/prisma";
+import { Prisma } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -14,6 +16,8 @@ import { editUserValidationSchemaOnTheServer } from "utils/form-validations/user
 import { getUserByEmail, recordUserLastLogin } from "./data";
 
 export async function createUser(formData: FormData): Promise<CreateUserResponseType> {
+    if (!(await isAdminRequest())) return UNAUTHORIZED;
+
     // validate the form data on the server
     const validatedFields = await createUserValidationSchemaOnTheServer.safeParseAsync({
         firstName: formData.get('firstName'),
@@ -57,6 +61,8 @@ export async function createUser(formData: FormData): Promise<CreateUserResponse
 }
 
 export async function updateUser(formData: FormData): Promise<CreateUserResponseType> {
+    if (!(await isAdminRequest())) return UNAUTHORIZED;
+
     // validate the form data on the server
     const validatedFields = await editUserValidationSchemaOnTheServer.safeParseAsync({
         id: formData.get('id'),
@@ -107,6 +113,8 @@ export async function updateUser(formData: FormData): Promise<CreateUserResponse
 }
 
 export async function updatePassword(formData: FormData): Promise<ChangePasswordResponseType> {
+    if (!(await isAdminRequest())) return UNAUTHORIZED;
+
     // validate the form data on the server
     const validatedFields = await changePasswordValidationSchema.safeParseAsync({
         id: formData.get('id'),
@@ -255,3 +263,52 @@ export async function logout() {
     redirect(isAdmin ? `/${DASHBOARD_URL}/login` : "/login");
 }
 
+export async function searchUserForSelectBox(search: string | null = null, limit: number | null = null) {
+    if (!(await isAdminRequest())) return [];
+
+    /**
+     * search in the database if search present,
+     * take limit rows if limit present
+     *  */
+    try {
+        let where = {};
+        if (search) {
+            where = {
+                OR: [
+                    {
+                        email: {
+                            contains: search,
+                        },
+                    },
+                    {
+                        firstName: {
+                            contains: search,
+                        },
+                    },
+                    {
+                        lastName: {
+                            contains: search,
+                        },
+                    },
+                ],
+            }
+        }
+
+        const take = limit ? limit : undefined;
+        const orderBy: Prisma.UserOrderByWithRelationInput = limit ? { createdAt: 'desc' } : {};
+
+        const result = await prisma.user.findMany({
+            where,
+            select: {
+                id: true,
+                fullName: true,
+            },
+            take,
+            orderBy
+        });
+        return JSON.stringify(result);
+    } catch (error) {
+        console.log(error);
+        return [];
+    }
+}

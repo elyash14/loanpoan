@@ -1,5 +1,5 @@
 import { getPanelUserId } from "utils/auth/userSession";
-import { paginatedUserAccounts } from "@database/user-panel/data";
+import { paginatedUserAccounts } from "@database/user-panel/queries";
 import { ITEMS_PER_PAGE } from "utils/configs";
 import { PageSearchParams } from "utils/types/pageTypes";
 import AccountsList from "./AccountsList";

@@ -1,4 +1,4 @@
-import { getUserProfile } from "@database/user-panel/data";
+import { getUserProfile } from "@database/user-panel/queries";
 import { getPanelUserSession } from "utils/auth/userSession";
 import ProfileView from "./ProfileView";
 import { serializeClient } from "utils/serialize";

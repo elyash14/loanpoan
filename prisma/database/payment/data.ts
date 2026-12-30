@@ -1,4 +1,4 @@
-"use server"
+import "server-only";
 
 import { RichTableSortDir } from "@dashboard/components/table/interface";
 import prisma from "@database/prisma";
@@ -40,6 +40,7 @@ export async function paginatedPaymentsList(
                 loan: {
                     ...(where.loan as object ?? {}),
                     account: {
+                        ...(userId ? { userId } : {}),
                         OR: [
                             {
                                 code: { contains: search.toLowerCase(), mode: 'insensitive' },

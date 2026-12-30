@@ -3,7 +3,7 @@ import {
     getUserAccountIfOwned,
     getUserInstallmentsSummary,
     paginatedUserInstallments,
-} from "@database/user-panel/data";
+} from "@database/user-panel/queries";
 import { getPanelUserId } from "utils/auth/userSession";
 import { ITEMS_PER_PAGE } from "utils/configs";
 import { PageSearchParams } from "utils/types/pageTypes";

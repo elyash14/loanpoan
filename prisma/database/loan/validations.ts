@@ -1,11 +1,13 @@
 "use server"
 
+import { assertAdminRequest } from "utils/auth/adminGuard";
 import { getGlobalConfigs } from "@database/config/data";
 import prisma from "@database/prisma";
 import Decimal from "decimal.js";
 import { GlobalConfigType } from "utils/types/configs";
 
 export async function checkMinAndMaxLoanAmount(amount: number, accountId?: number) {
+    await assertAdminRequest();
     const config = (await getGlobalConfigs()) as GlobalConfigType;
     const result = {
         minimumError: false,

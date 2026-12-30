@@ -1,5 +1,5 @@
 import { getPanelUserSession } from "utils/auth/userSession";
-import { getUserHomeDashboard } from "@database/user-panel/data";
+import { getUserHomeDashboard } from "@database/user-panel/queries";
 import HomeOverview from "./HomeOverview";
 import { serializeClient } from "utils/serialize";
 import UserPageAwaitingAuth from "../../components/UserPageAwaitingAuth";

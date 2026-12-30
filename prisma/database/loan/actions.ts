@@ -1,5 +1,6 @@
 "use server";
 
+import { isAdminRequest, UNAUTHORIZED } from "utils/auth/adminGuard";
 import { getGlobalConfigs } from "@database/config/data";
 import prisma from "@database/prisma";
 import { revalidatePath } from "next/cache";
@@ -10,6 +11,8 @@ import { GlobalConfigType } from "utils/types/configs";
 import { dequeueAccount } from "@database/loan/queue";
 
 export async function createLoan(formData: FormData): Promise<CreateLoanResponseType> {
+  if (!(await isAdminRequest())) return UNAUTHORIZED;
+
   // validate the form data on the server
   const validatedFields = await createLoanValidationSchemaOnTheServer.safeParseAsync({
     amount: formData.get('amount'),
@@ -107,6 +110,8 @@ export async function createLoan(formData: FormData): Promise<CreateLoanResponse
 }
 
 export async function deleteLoan(id: number) {
+  if (!(await isAdminRequest())) return UNAUTHORIZED;
+
   //TODO check if the account has installments or loan before deleting it.
   try {
     // check this loan has any payed payments or not
@@ -143,7 +148,7 @@ export async function deleteLoan(id: number) {
   }
 }
 
-export async function loanHasPaidPayments(loanId: number) {
+async function loanHasPaidPayments(loanId: number) {
   const count = await prisma.payment.count({
     where: { loanId, paidAt: { not: null } },
   });

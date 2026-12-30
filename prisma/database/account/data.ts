@@ -1,4 +1,4 @@
-"use server"
+import "server-only";
 
 import { RichTableSortDir } from "@dashboard/components/table/interface";
 import prisma from "@database/prisma";

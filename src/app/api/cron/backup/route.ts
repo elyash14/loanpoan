@@ -2,7 +2,7 @@ import {
     createDatabaseDumpFile,
     getBackupFile,
 } from "@database/backup/data";
-import { getEffectiveBackupTopicId } from "@database/backup/actions";
+import { getEffectiveBackupTopicId } from "@database/backup/topic";
 import { sendTelegramDocument } from "utils/telegram/botApi";
 import { validateTelegramGroupChatId } from "utils/telegram/config";
 import { NextResponse } from "next/server";

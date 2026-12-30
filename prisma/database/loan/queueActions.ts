@@ -8,7 +8,7 @@ import { notifyLoanPriorityQueue } from "utils/telegram/notifyLoanPriorityQueue"
 
 export async function sendQueueToTelegramAction() {
     const session = await getSession();
-    if (!session?.userId) {
+    if (!session?.userId || session.role !== "ADMIN") {
         return { status: "ERROR", message: "Unauthorized" };
     }
 
@@ -23,7 +23,7 @@ export async function sendQueueToTelegramAction() {
 
 export async function reorderQueueAction(accountId: number, newPosition: number, note?: string) {
     const session = await getSession();
-    if (!session?.userId) {
+    if (!session?.userId || session.role !== "ADMIN") {
         return { status: "ERROR", message: "Unauthorized" };
     }
 
@@ -39,7 +39,7 @@ export async function reorderQueueAction(accountId: number, newPosition: number,
 
 export async function resetQueueAction() {
     const session = await getSession();
-    if (!session?.userId) {
+    if (!session?.userId || session.role !== "ADMIN") {
         return { status: "ERROR", message: "Unauthorized" };
     }
 

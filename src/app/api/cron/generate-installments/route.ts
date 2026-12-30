@@ -1,4 +1,4 @@
-import { generateAllUndueInstallments } from "@database/installments/actions";
+import { runInstallmentGeneration } from "@database/installments/generate";
 import { NextResponse } from "next/server";
 
 export async function POST(request: Request) {
@@ -17,7 +17,7 @@ export async function POST(request: Request) {
     }
 
     try {
-        const result = await generateAllUndueInstallments();
+        const result = await runInstallmentGeneration();
         if (result.status === "SUCCESS") {
             return NextResponse.json({ success: true, message: result.message });
         } else {
